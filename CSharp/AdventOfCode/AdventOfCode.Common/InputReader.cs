@@ -1,0 +1,22 @@
+﻿using System.Reflection;
+
+namespace AdventOfCode.Common;
+
+public static class InputReader
+{
+    public static string GetAppDirectory()
+    {
+        return Path.GetDirectoryName(Assembly.GetEntryAssembly()!.Location)!;
+    }
+
+    public static string[] ReadLines(string filename)
+    {
+        var filepath = Path.GetFullPath(filename, GetAppDirectory());
+        return File.ReadAllLines(filepath);
+    }
+
+    public static int[] ReadIntegers(string filename)
+    {
+        return ReadLines(filename).Select(int.Parse).ToArray();
+    }
+}

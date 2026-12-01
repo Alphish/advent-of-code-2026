@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="AdventOfCode.Common/AdventOfCode.Common.csproj" />
   <Project Path="AdventOfCode.Day1/AdventOfCode.Day1.csproj" />
 </Solution>
