@@ -23,7 +23,10 @@ internal class Program
             Console.WriteLine($"{inputCountPair.Key} appears {inputCountPair.Value} times");
         }
 
-        var product = orderedCounts.Take(3).Aggregate(1, (previous, current) => previous * current.Key);
-        Console.WriteLine($"The top 3 product is: {product}");
+        var top3Product = orderedCounts.Take(3).Aggregate(1, (previous, current) => previous * current.Key);
+        Console.WriteLine($"The top 3 product is: {top3Product}");
+
+        var bottom3Product = orderedCounts.Skip(orderedCounts.Count - 3).Aggregate(1, (previous, current) => previous * current.Key);
+        Console.WriteLine($"The bottom 3 product is: {bottom3Product}");
     }
 }
