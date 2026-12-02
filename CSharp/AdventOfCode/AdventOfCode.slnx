@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="AdventOfCode.Common/AdventOfCode.Common.csproj" />
   <Project Path="AdventOfCode.Day1/AdventOfCode.Day1.csproj" />
+  <Project Path="AdventOfCode.Day2/AdventOfCode.Day2.csproj" Id="028b7ece-2f56-4f68-90b3-9d61a61d0b9d" />
 </Solution>
