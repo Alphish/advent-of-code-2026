@@ -3,4 +3,5 @@
   <Project Path="AdventOfCode.Day1/AdventOfCode.Day1.csproj" />
   <Project Path="AdventOfCode.Day2/AdventOfCode.Day2.csproj" Id="028b7ece-2f56-4f68-90b3-9d61a61d0b9d" />
   <Project Path="AdventOfCode.Day3/AdventOfCode.Day3.csproj" Id="8c1f82c2-9e73-45f6-9a71-0385032c43f6" />
+  <Project Path="AdventOfCode.Day4/AdventOfCode.Day4.csproj" Id="00fe37fc-0fbb-4509-a98c-37f1b3885da8" />
 </Solution>
