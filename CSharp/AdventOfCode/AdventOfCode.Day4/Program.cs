@@ -6,15 +6,20 @@ internal class Program
 {
     static void Main()
     {
-        CountAllBarcodeInstructions("example.txt");
-        CountAllBarcodeInstructions("input.txt");
+        CountAllBarcodeInstructions("example1.txt", false);
+        CountAllBarcodeInstructions("input.txt", false);
+        CountAllBarcodeInstructions("example2.txt", true);
+        CountAllBarcodeInstructions("input.txt", true);
     }
 
-    private static void CountAllBarcodeInstructions(string inputFilename)
+    private static void CountAllBarcodeInstructions(string inputFilename, bool joined)
     {
         var barcodes = InputReader.ReadLines(inputFilename);
+        if (joined)
+            barcodes = new string[] { string.Join("", barcodes) };
+
         var totalCount = barcodes.Sum(CountBarcodeInstructions);
-        Console.WriteLine($"Total instructions count for {inputFilename}: {totalCount}");
+        Console.WriteLine($"Total instructions count for {inputFilename} ({(joined ? "joined" : "separate")}): {totalCount}");
     }
 
     private static int CountBarcodeInstructions(string barcode)
