@@ -11,7 +11,7 @@ public class MicrowaveExplorer
         FoundNumbers = new Dictionary<string, MicrowavePathNode>();
     }
 
-    public void ExploreUpTo(int maxDistance, string initialNumber)
+    public void ExploreUpTo(int maxDistance, int maxDisplay, string initialNumber)
     {
         var remainingNodes = new Queue<MicrowavePathNode>();
         var initialNode = new MicrowavePathNode(initialNumber);
@@ -25,6 +25,9 @@ public class MicrowaveExplorer
             foreach (var button in Microwave.Buttons)
             {
                 var newNumber = button.Apply(currentNumber);
+                if (newNumber.Length > maxDisplay)
+                    continue;
+
                 if (FoundNumbers.TryGetValue(newNumber, out var existingNode) && existingNode.Distance <= newDistance)
                     continue;
 
