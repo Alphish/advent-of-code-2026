@@ -4,11 +4,13 @@ public class LightsGrid
 {
     public int SideLength { get; }
     public int[][] CellIds { get; }
+    public Dictionary<int, (int Column, int Row)> IdPositions { get; set; }
     public Dictionary<int, List<int>> ConnectedIds { get; }
 
     public LightsGrid(string[] input)
     {
         ConnectedIds = new Dictionary<int, List<int>>();
+        IdPositions = new Dictionary<int, (int Column, int Row)>();
         foreach (var entry in input)
         {
             PopulateLinks(entry);
@@ -91,5 +93,38 @@ public class LightsGrid
                 CellIds[i][j] = bottomCell;
             }
         }
+
+        // positions
+        for (var i = 0; i < SideLength; i++)
+        {
+            for (var j = 0; j < SideLength; j++)
+            {
+                IdPositions[CellIds[i][j]] = (j, i);
+            }
+        }
+    }
+
+    public void Reorient(int id1c, int id1r, int id2c, int id2r, int id3c, int id3r)
+    {
+        // rotate
+        var id1to2r = id2r - id1r;
+        var id1to3r = id3r - id1r;
+
+        while (IdPositions[2].Row - IdPositions[1].Row != id1to2r || IdPositions[3].Row - IdPositions[1].Row != id1to3r)
+        {
+            IdPositions = IdPositions.ToDictionary(kvp => kvp.Key, kvp => (kvp.Value.Row, -kvp.Value.Column));
+        }
+
+        // flip
+        var id1to2c = id2c - id1c;
+        if (IdPositions[2].Column - IdPositions[1].Column != id1to2c)
+        {
+            IdPositions = IdPositions.ToDictionary(kvp => kvp.Key, kvp => (-kvp.Value.Column, kvp.Value.Row));
+        }
+
+        // shift
+        var coldiff = id1c - IdPositions[1].Column;
+        var rowdiff = id1r - IdPositions[1].Row;
+        IdPositions = IdPositions.ToDictionary(kvp => kvp.Key, kvp => (kvp.Value.Column + coldiff, kvp.Value.Row + rowdiff));
     }
 }
