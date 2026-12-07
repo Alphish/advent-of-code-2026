@@ -1,9 +1,29 @@
-﻿namespace AdventOfCode.Day1;
+﻿using AdventOfCode.Common;
+
+namespace AdventOfCode.Day1;
 
 internal class Program
 {
-    static void Main(string[] args)
+    static void Main()
     {
-        Console.WriteLine("Hello, World!");
+        var inputs = InputReader.ReadIntegers("input.txt");
+
+        var counts = new Dictionary<int, int>();
+        foreach (var input in inputs)
+        {
+            if (counts.TryGetValue(input, out var currentCount))
+                counts[input]++;
+            else
+                counts[input] = 1;
+        }
+
+        var orderedCounts = counts.OrderByDescending(kvp => kvp.Value).ToList();
+        foreach (var inputCountPair in orderedCounts)
+        {
+            Console.WriteLine($"{inputCountPair.Key} appears {inputCountPair.Value} times");
+        }
+
+        var product = orderedCounts.Take(3).Aggregate(1, (previous, current) => previous * current.Key);
+        Console.WriteLine($"The top 3 product is: {product}");
     }
 }
