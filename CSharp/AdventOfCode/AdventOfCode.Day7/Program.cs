@@ -22,5 +22,7 @@ internal class Program
 
         var (shovelX, shovelY) = locationsMap.Locations["SHOVEL"];
         Console.WriteLine($"The shovel from {inputFilename} is at {shovelX},{shovelY}");
+        if (locationsMap.Locations.TryGetValue("X", out var xCoords))
+            Console.WriteLine($"The quantum uncertainty from {inputFilename} is at {xCoords.X},{xCoords.Y}");
     }
 }
