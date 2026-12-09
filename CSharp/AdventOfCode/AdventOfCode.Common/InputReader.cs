@@ -20,6 +20,11 @@ public static class InputReader
         return ReadText(filename).ToCharArray();
     }
 
+    public static char[][] ReadCharTable(string filename)
+    {
+        return ReadLines(filename).Select(line => line.ToCharArray()).ToArray();
+    }
+
     public static string[] ReadLines(string filename)
     {
         var filepath = Path.GetFullPath(filename, GetAppDirectory());
