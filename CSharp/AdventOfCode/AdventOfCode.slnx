@@ -8,4 +8,5 @@
   <Project Path="AdventOfCode.Day6/AdventOfCode.Day6.csproj" Id="6a08cd38-1eff-417b-bd2c-493be6ffbf1d" />
   <Project Path="AdventOfCode.Day7/AdventOfCode.Day7.csproj" Id="86e1ab03-ac76-4884-ad62-9bd651ebcf42" />
   <Project Path="AdventOfCode.Day8/AdventOfCode.Day8.csproj" Id="5c16253a-812d-4c47-bf62-11ae2854f5f5" />
+  <Project Path="AdventOfCode.Day9/AdventOfCode.Day9.csproj" Id="7812e4fd-a1b2-4c4d-a366-d421426349ba" />
 </Solution>
