@@ -9,7 +9,7 @@ internal class Program
         FindKnownCost("example1.txt");
         FindKnownCost("example2.txt");
         FindKnownCost("example3.txt");
-        FindKnownCost("input.txt", print: false);
+        FindKnownCost("input.txt");
     }
 
     private static void FindKnownCost(string inputFilename, bool print = true)

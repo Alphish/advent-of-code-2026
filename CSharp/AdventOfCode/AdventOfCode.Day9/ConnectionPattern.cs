@@ -10,6 +10,7 @@ public class ConnectionPattern
 
     public char Character { get; }
     public bool IsKnown => Character != '.';
+    public int Links { get; }
 
     public ConnectionPattern WithoutRight { get; private set; } = default!;
     public ConnectionPattern WithRight { get; private set; } = default!;
@@ -27,6 +28,8 @@ public class ConnectionPattern
         Up = Idx % 4 >= 2;
         Left = Idx % 8 >= 4;
         Down = Idx >= 8;
+
+        Links = (Right ? 1 : 0) + (Up ? 1 : 0) + (Left ? 1 : 0) + (Down ? 1 : 0);
 
         if (!Right && !Up && !Left && !Down)
             Character = '#';
