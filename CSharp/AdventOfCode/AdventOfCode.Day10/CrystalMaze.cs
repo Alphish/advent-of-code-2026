@@ -27,42 +27,20 @@ public class CrystalMaze
         });
     }
 
-    public int CalculateTotalDistance()
+    // -------------------
+    // Individual distance
+    // -------------------
+
+    public int CalculateIndividualDistanceSum()
     {
-        return RobotPositions.Sum(robotCell => CalculateRobotDistance(robotCell));
+        var finder = new ShelterFinder(this);
+        return RobotPositions.Sum(robotCell => finder.ShelterDistances[robotCell]);
     }
 
-    private int CalculateRobotDistance(CellPosition startPosition)
+    public int CalculateBroadcastDistance()
     {
-        var cellDistances = new Dictionary<CellPosition, int>();
-        cellDistances.Add(startPosition, 0);
-
-        var cellQueue = new Queue<CellPosition>();
-        cellQueue.Enqueue(startPosition);
-        while (cellQueue.TryDequeue(out var cell))
-        {
-            var ownDistance = cellDistances[cell];
-            if (ShelterPositions.Contains(cell))
-            {
-                Console.WriteLine($"  Shelter distance from {startPosition}: {ownDistance}");
-                return ownDistance;
-            }
-
-            var targetDistance = ownDistance + 1;
-            CheckCell(cell.Left, targetDistance);
-            CheckCell(cell.Right, targetDistance);
-            CheckCell(cell.Up, targetDistance);
-            CheckCell(cell.Down, targetDistance);
-        }
-        return -1;
-
-        void CheckCell(CellPosition targetCell, int distance)
-        {
-            if (!FreeCells[targetCell] || cellDistances.ContainsKey(targetCell))
-                return;
-
-            cellDistances[targetCell] = distance;
-            cellQueue.Enqueue(targetCell);
-        }
+        var finder = new ShelterFinder(this);
+        finder.FindBestBroadcastPath(finder.InitialState);
+        return finder.InitialState.MaxDistance;
     }
 }

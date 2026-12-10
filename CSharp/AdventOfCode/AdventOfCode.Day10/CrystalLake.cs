@@ -26,14 +26,26 @@ public class CrystalLake
         }
     }
 
-    public long CalculateDistanceProduct()
+    public long CalculateIndividualDistanceProduct()
     {
         var result = 1L;
         foreach (var maze in Mazes)
         {
-            var totalDistance = maze.CalculateTotalDistance();
+            var totalDistance = maze.CalculateIndividualDistanceSum();
             result *= totalDistance;
-            Console.WriteLine($"Total maze distance: {totalDistance}");
+            Console.WriteLine($"Individual maze distance: {totalDistance}");
+        }
+        return result;
+    }
+
+    public long CalculateBroadcastDistanceProduct()
+    {
+        var result = 1L;
+        foreach (var maze in Mazes)
+        {
+            var totalDistance = maze.CalculateBroadcastDistance();
+            result *= totalDistance;
+            Console.WriteLine($"Broadcast maze distance: {totalDistance}");
         }
         return result;
     }
