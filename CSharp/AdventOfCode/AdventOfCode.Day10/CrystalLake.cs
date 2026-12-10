@@ -1,0 +1,40 @@
+﻿namespace AdventOfCode.Day10;
+
+public class CrystalLake
+{
+    public List<CrystalMaze> Mazes { get; }
+
+    public CrystalLake(char[][] inputs)
+    {
+        Mazes = new List<CrystalMaze>();
+
+        var mazeFrom = 0;
+        for (var i = 0; i < inputs.Length; i++)
+        {
+            if (inputs[i].Length > 0)
+                continue;
+
+            var mazeCells = inputs.Skip(mazeFrom).Take(i - mazeFrom).ToArray();
+            Mazes.Add(new CrystalMaze(mazeCells));
+            mazeFrom = i + 1;
+        }
+
+        if (mazeFrom < inputs.Length)
+        {
+            var mazeCells = inputs.Skip(mazeFrom).Take(inputs.Length - mazeFrom).ToArray();
+            Mazes.Add(new CrystalMaze(mazeCells));
+        }
+    }
+
+    public long CalculateDistanceProduct()
+    {
+        var result = 1L;
+        foreach (var maze in Mazes)
+        {
+            var totalDistance = maze.CalculateTotalDistance();
+            result *= totalDistance;
+            Console.WriteLine($"Total maze distance: {totalDistance}");
+        }
+        return result;
+    }
+}
