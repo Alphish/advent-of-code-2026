@@ -18,4 +18,15 @@ public class PiAssembler
         }
         return acc;
     }
+
+    public long Uncalculate(long output)
+    {
+        var domainPachinko = new DomainPachinko();
+        foreach (var instruction in Instructions)
+        {
+            domainPachinko.AppendRow(instruction);
+        }
+        var outputExit = domainPachinko.Exits.First(exit => exit.Range.Contains(output));
+        return outputExit.Worth;
+    }
 }

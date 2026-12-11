@@ -4,15 +4,19 @@ namespace AdventOfCode.Day11;
 
 public class PiAssemblerInstruction
 {
+    public string Line { get; }
     public long Amount { get; }
     public bool Order { get; }
+    public string ConditionSymbol { get; }
     public Func<long, long, bool>? Condition { get; }
     public long ConditionArg { get; }
 
-    public PiAssemblerInstruction(long amount, bool order, Func<long, long, bool>? condition, long conditionArg)
+    public PiAssemblerInstruction(string line, long amount, bool order, string conditionSymbol, Func<long, long, bool>? condition, long conditionArg)
     {
+        Line = line;
         Amount = amount;
         Order = order;
+        ConditionSymbol = conditionSymbol;
         Condition = condition;
         ConditionArg = conditionArg;
     }
@@ -41,7 +45,7 @@ public class PiAssemblerInstruction
         var condition = ConditionBySymbol[match.Groups[4].Value];
         var conditionArg = long.Parse(match.Groups[5].Value);
 
-        return new PiAssemblerInstruction(amount, order, condition, conditionArg);
+        return new PiAssemblerInstruction(line, amount, order, match.Groups[4].Value, condition, conditionArg);
     }
 
     public long Apply(long acc)
@@ -52,5 +56,10 @@ public class PiAssemblerInstruction
             return acc + Amount;
         else
             return Amount - acc;
+    }
+
+    public override string ToString()
+    {
+        return Line;
     }
 }
