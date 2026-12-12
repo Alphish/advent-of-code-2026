@@ -3,6 +3,7 @@
   <Project Path="AdventOfCode.Day1/AdventOfCode.Day1.csproj" />
   <Project Path="AdventOfCode.Day10/AdventOfCode.Day10.csproj" Id="b55e232c-7b70-45d1-976c-28fbf616600d" />
   <Project Path="AdventOfCode.Day11/AdventOfCode.Day11.csproj" Id="cb7c585e-95c8-4f4f-81fc-8fe715d604ec" />
+  <Project Path="AdventOfCode.Day12/AdventOfCode.Day12.csproj" Id="9a420761-57f2-441b-8b98-210f4de0a5e3" />
   <Project Path="AdventOfCode.Day2/AdventOfCode.Day2.csproj" Id="028b7ece-2f56-4f68-90b3-9d61a61d0b9d" />
   <Project Path="AdventOfCode.Day3/AdventOfCode.Day3.csproj" Id="8c1f82c2-9e73-45f6-9a71-0385032c43f6" />
   <Project Path="AdventOfCode.Day4/AdventOfCode.Day4.csproj" Id="00fe37fc-0fbb-4509-a98c-37f1b3885da8" />
